@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 from .config import PROJECT_ROOT, ConfigError, load_config
+from .embeddings import build_knowledge_base
 from .evaluation import accuracy, load_cases, run_eval
 from .knowledge import KnowledgeBase
 from .tools import search_knowledge
@@ -93,7 +94,7 @@ def ping_provider(cfg, provider: str) -> tuple[bool, str]:
 
 def cmd_ask(args: argparse.Namespace) -> int:
     cfg = load_config()
-    kb = KnowledgeBase.from_file(cfg.knowledge_path)
+    kb = build_knowledge_base(cfg)
     result = search_knowledge(kb, cfg, " ".join(args.question))
     if not result["found"]:
         print("found=false → agent sẽ trả lời: chưa có thông tin trong tài liệu.")
@@ -105,7 +106,7 @@ def cmd_ask(args: argparse.Namespace) -> int:
 
 def cmd_eval(args: argparse.Namespace) -> int:
     cfg = load_config()
-    kb = KnowledgeBase.from_file(cfg.knowledge_path)
+    kb = build_knowledge_base(cfg)
     results = run_eval(kb, cfg, load_cases(args.path))
     for r in results:
         mark = "✓" if r.passed else "✗"
@@ -176,7 +177,7 @@ def submission_checks() -> list[tuple[str, bool, str]]:
                 f"{len(cases)} câu, {out_of_scope} ngoài phạm vi",
             )
         )
-        acc = accuracy(run_eval(kb, cfg, cases))
+        acc = accuracy(run_eval(build_knowledge_base(cfg), cfg, cases))
         label = f"Retrieval accuracy ≥ {MIN_EVAL_ACCURACY:.0%}"
         checks.append((label, acc >= MIN_EVAL_ACCURACY, f"{acc:.0%}"))
     except (ConfigError, ValueError, OSError) as exc:

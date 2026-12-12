@@ -18,6 +18,7 @@ htmlcov/
 uv.lock
 
 # Runtime artifacts
+.cache/
 logs/*
 !logs/.gitkeep
 *.wav
