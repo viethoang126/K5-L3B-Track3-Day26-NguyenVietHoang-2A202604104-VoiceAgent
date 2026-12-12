@@ -37,7 +37,7 @@ Xuất sắc từ 3 phẩy 6, giỏi từ 3 phẩy 2, khá từ 2 phẩy 5, trun
 Điểm thi cuối kỳ chiếm tối thiểu 50 phần trăm điểm học phần. Mỗi học phần thường có ít nhất ba điểm thành phần.
 
 ## Vắng thi cuối kỳ thì sao?
-Vắng thi không có lý do chính đáng sẽ bị điểm 0. Vắng có lý do chính đáng thì được thi đợt khác và vẫn tính là điểm lần đầu.
+Vắng thi không có lý do chính đáng sẽ bị điểm 0. Vắng có lý do chính đáng thì được thi đợt khác và vẫn tính là điểm lần đầu. Quy chế chung không quy định giấy tờ cần nộp, việc hoãn thi và thủ tục do từng trường quy định.
 
 ## Khi nào sinh viên bị cảnh báo học tập?
 Xét cuối năm học, sinh viên học theo tín chỉ bị cảnh báo nếu rớt quá một nửa số tín chỉ đăng ký trong học kỳ, nợ quá 24 tín chỉ, hoặc điểm trung bình học kỳ hay tích lũy dưới mức quy định. Ví dụ điểm tích lũy năm thứ nhất dưới 1 phẩy 2 thì bị cảnh báo.

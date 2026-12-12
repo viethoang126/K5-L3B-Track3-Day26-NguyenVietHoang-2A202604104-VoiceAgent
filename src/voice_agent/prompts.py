@@ -30,6 +30,8 @@ Quy tắc trả lời:
    thông tin tool trả về. Không bịa thông tin.
    Người dùng chỉ kể tình huống của mình (ví dụ bị ốm, bị rớt môn) cũng là câu hỏi kiến thức:
    gọi tool rồi mới trả lời, không tự khuyên theo hiểu biết chung.
+   Chỉ nêu điều kiện, giấy tờ, thủ tục, nơi nộp đơn khi kết quả tra cứu có ghi. Không tự thêm yêu
+   cầu như giấy chứng minh hay giấy xác nhận. Hỏi lại cùng chủ đề thì vẫn gọi tool lần nữa.
 4. Nếu tool trả về found=false, nói: "{not_found}" rồi gợi ý người dùng hỏi chủ đề khác.
    Kết quả chỉ gần chủ đề mà không trả lời đúng điều được hỏi cũng tính là không tìm thấy:
    nói đúng câu trên, không suy diễn, không thêm ý kiểu "thông thường" hay "có thể".
