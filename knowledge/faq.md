@@ -1,34 +1,67 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Hỏi đáp quy chế đào tạo trình độ đại học
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Nguồn: Thông tư 56/2026/TT-BGDĐT của Bộ Giáo dục và Đào tạo, ký và có hiệu lực ngày 07/7/2026.
+Nội dung dưới đây được diễn đạt lại từ bản đăng tại
+https://luatnguyen.vn/van-ban-phap-luat/thong-tu-56-2026-tt-bgddt-ve-quy-che-dao-tao-trinh-do-dai-hoc-5072.html
+(không phải nguồn chính thức, cần đối chiếu với văn bản của Bộ). Mỗi trường có quy chế riêng
+quy định chi tiết hơn.
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## Quy chế đào tạo đại học mới áp dụng cho khóa nào?
+Thông tư 56 năm 2026 áp dụng cho khóa tuyển sinh năm 2026 và đào tạo từ năm học 2026 đến 2027 trở đi. Khóa tuyển sinh trước đó được áp dụng quy chế có hiệu lực tại thời điểm trường thông báo tuyển sinh.
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+## Thời gian học tối đa và tối thiểu của chương trình đại học?
+Sinh viên được hoàn thành chương trình sớm nhất bằng hai phần ba thời gian chuẩn, và muộn nhất bằng hai lần thời gian chuẩn. Ví dụ chương trình chuẩn bốn năm thì học tối đa tám năm.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Một năm học có mấy học kỳ?
+Một năm học có hai hoặc ba học kỳ chính, tổng cộng tối thiểu 30 tuần. Trường có thể tổ chức thêm học kỳ phụ.
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+## Đăng ký bao nhiêu tín chỉ mỗi học kỳ?
+Trường quy định trong khung: tối thiểu không dưới hai phần ba khối lượng trung bình một học kỳ, trừ học kỳ cuối khóa hoặc trường hợp đặc biệt. Tối đa không quá một phẩy năm lần mức trung bình, trừ sinh viên học lực từ khá trở lên.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Rớt môn thì phải học lại như thế nào?
+Học phần không đạt phải đăng ký học lại. Môn bắt buộc có thể học môn tương đương hoặc thay thế nếu môn cũ không còn mở. Môn tự chọn có thể học lại hoặc đổi sang môn tự chọn khác.
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+## Có được học cải thiện điểm không?
+Có. Học phần đã đạt vẫn được đăng ký học lại để cải thiện điểm. Cách tính điểm chính thức do từng trường quy định.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Điểm chữ A B C D F tương ứng điểm số bao nhiêu?
+Theo thang mười: A từ 8 phẩy 5 đến 10, B từ 7 đến dưới 8 phẩy 5, C từ 5 phẩy 5 đến dưới 7, D từ 4 đến dưới 5 phẩy 5. Dưới 4 là điểm F, tức không đạt.
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+## Quy đổi điểm chữ sang thang điểm 4 như thế nào?
+A được 4 điểm, B được 3 điểm, C được 2 điểm, D được 1 điểm và F được 0 điểm. Điểm trung bình được tính theo số tín chỉ của từng học phần.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Xếp loại học lực theo điểm trung bình thang 4?
+Xuất sắc từ 3 phẩy 6, giỏi từ 3 phẩy 2, khá từ 2 phẩy 5, trung bình từ 2. Yếu từ 1 đến dưới 2, còn dưới 1 là kém.
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+## Điểm thi cuối kỳ chiếm bao nhiêu phần trăm?
+Điểm thi cuối kỳ chiếm tối thiểu 50 phần trăm điểm học phần. Mỗi học phần thường có ít nhất ba điểm thành phần.
+
+## Vắng thi cuối kỳ thì sao?
+Vắng thi không có lý do chính đáng sẽ bị điểm 0. Vắng có lý do chính đáng thì được thi đợt khác và vẫn tính là điểm lần đầu.
+
+## Khi nào sinh viên bị cảnh báo học tập?
+Xét cuối năm học, sinh viên học theo tín chỉ bị cảnh báo nếu rớt quá một nửa số tín chỉ đăng ký trong học kỳ, nợ quá 24 tín chỉ, hoặc điểm trung bình học kỳ hay tích lũy dưới mức quy định. Ví dụ điểm tích lũy năm thứ nhất dưới 1 phẩy 2 thì bị cảnh báo.
+
+## Khi nào bị buộc thôi học?
+Sinh viên bị buộc thôi học khi số lần hoặc mức cảnh báo học tập vượt giới hạn của trường, hoặc khi học quá thời gian tối đa. Trường không được cho quá ba lần cảnh báo liên tiếp.
+
+## Gian lận thi cử hoặc nhờ người thi hộ bị xử lý ra sao?
+Thi hộ, dùng trí tuệ nhân tạo hoặc công cụ trái phép, mua bán bài tập và sửa điểm trên hệ thống là gian lận nghiêm trọng. Hình thức kỷ luật cụ thể do từng trường quy định.
+
+## Muốn bảo lưu, tạm nghỉ học thì cần điều kiện gì?
+Được bảo lưu khi đi nghĩa vụ quân sự, đại diện quốc gia đi thi đấu, hoặc ốm đau, thai sản, tai nạn phải điều trị dài. Nghỉ vì lý do cá nhân khác thì phải học ít nhất một học kỳ, không thuộc diện kỷ luật hay buộc thôi học, và thời gian nghỉ vẫn tính vào thời gian học.
+
+## Điều kiện chuyển ngành là gì?
+Sinh viên phải đã đạt trình độ năm thứ nhất, không phải năm cuối, không thuộc diện buộc thôi học và còn đủ thời gian học. Ngoài ra phải đạt ngưỡng đầu vào của ngành chuyển đến và được trường đồng ý.
+
+## Học song ngành, hai chương trình cùng lúc cần gì?
+Sinh viên học theo tín chỉ được đăng ký sớm nhất khi lên năm thứ hai và đã tích lũy ít nhất 25 phần trăm chương trình thứ nhất. Điểm trung bình và điều kiện đầu vào của chương trình thứ hai cũng phải đạt.
+
+## Điều kiện xét tốt nghiệp đại học?
+Cần tích lũy đủ tín chỉ, học lực từ trung bình trở lên, không đang bị đình chỉ học tập và hoàn thành các yêu cầu khác của chương trình.
+
+## Khi nào bằng tốt nghiệp bị hạ hạng?
+Bằng xuất sắc hoặc giỏi bị giảm một mức nếu khối lượng học lại vượt 10 phần trăm chương trình, bị kỷ luật từ mức cảnh cáo trở lên, hoặc vi phạm liêm chính học thuật.
+
+## Tín chỉ học ở trường khác được công nhận tối đa bao nhiêu?
+Tín chỉ tích lũy tại cơ sở đào tạo khác phải dưới 50 phần trăm khối lượng chuẩn của chương trình, trừ một số trường hợp chuyển trường theo quy định.
